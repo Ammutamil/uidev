@@ -1,0 +1,107 @@
+Example of a Simple Todo App with Redux
+Let’s put it all together in a simple todo app.
+
+Actions (actions.js):
+
+javascript
+Copy code
+export const ADD_TODO = 'ADD_TODO';
+
+export const addTodo = (todo) => ({
+  type: ADD_TODO,
+  payload: todo
+});
+Reducer (reducers.js):
+
+javascript
+Copy code
+import { ADD_TODO } from './actions';
+
+const initialState = {
+  todos: []
+};
+
+const todoReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case ADD_TODO:
+      return {
+        ...state,
+        todos: [...state.todos, action.payload]
+      };
+    default:
+      return state;
+  }
+};
+
+export default todoReducer;
+Store (store.js):
+
+javascript
+Copy code
+import { createStore } from 'redux';
+import todoReducer from './reducers';
+
+const store = createStore(todoReducer);
+
+export default store;
+App Component (App.js):
+
+javascript
+Copy code
+import React, { useState } from 'react';
+import { connect } from 'react-redux';
+import { addTodo } from './actions';
+
+const App = ({ todos, addTodo }) => {
+  const [newTodo, setNewTodo] = useState('');
+
+  const handleAddTodo = () => {
+    addTodo({
+      text: newTodo
+    });
+    setNewTodo('');
+  };
+
+  return (
+    <div>
+      <h1>Todo List</h1>
+      <ul>
+        {todos.map((todo, index) => (
+          <li key={index}>{todo.text}</li>
+        ))}
+      </ul>
+      <input
+        type="text"
+        value={newTodo}
+        onChange={(e) => setNewTodo(e.target.value)}
+      />
+      <button onClick={handleAddTodo}>Add Todo</button>
+    </div>
+  );
+};
+
+const mapStateToProps = (state) => ({
+  todos: state.todos
+});
+
+const mapDispatchToProps = {
+  addTodo
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(App);
+Index (index.js):
+
+javascript
+Copy code
+import React from 'react';
+import ReactDOM from 'react-dom';
+import { Provider } from 'react-redux';
+import App from './App';
+import store from './store';
+
+ReactDOM.render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.getElementById('root')
+);

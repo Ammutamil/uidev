@@ -1,0 +1,93 @@
+/* Reset Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+  }
+  
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+  }
+  
+  /* Header */
+  .header {
+    flex: 1 1 100%;
+    background-color: #0077cc;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  /* Navigation */
+  .nav {
+    flex: 1 1 100%;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  /* Boxes */
+  .box {
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .box1 {
+    flex: 1 1 1 33%;
+  }
+  .box2 {
+    flex: 1 1 33%;
+  }
+  .box3 {
+    flex: 1 1 33%;
+  }
+  .box4 {
+    flex: 1 1 33%;
+  }
+  .box5 {
+    flex: 1 1 33%;
+  }
+  .box6 {
+    flex: 1 1 33%;
+  }
+  .box7 {
+    flex: 1 1 100%;
+  }
+  
+  /* Footer */
+  .footer {
+    flex: 1 1 100%;
+    background-color: #0077cc;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  /* Responsive Design for Mobile */
+  @media (max-width: 768px) {
+    .box1,
+    .box2,
+    .box3,
+    .box4,
+    .box5,
+    .box6,
+    .box7 {
+      flex: 1 1 100%;
+    }
+  
+    .container {
+      flex-direction: column-reverse;
+    }
+  }
+  

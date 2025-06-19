@@ -1,0 +1,54 @@
+import React, { useState } from 'react';
+
+const TodoList = () => {
+const [items, setItems]= useState([]);
+
+const [inp, setInput]=useState('');
+//const [checkinp, setCheckInp]= useState(false);
+
+const handleButton = () =>{
+  
+  setItems([...items,{name: inp, checked: false}]);
+  setInput('');
+}
+
+const handleDelete = (name) =>{
+const filterd =  items.filter((i)=>i.name!==name);
+
+setItems(filterd)
+}
+
+const handleChangeCheck = (ite) =>{
+
+  const updateItems = items.map((itm)=>
+    itm.name === ite ? {...itm, checked:!itm.checked}:itm
+  )
+  setItems(updateItems)
+}
+  return (
+    <div className="container">
+      <h1>Todo List</h1>
+      <div>
+        <input type="text" placeholder="Enter a task"value = {inp} onChange={(e)=>setInput(e.target.value)}/>
+        <button onClick={handleButton}>Add</button>
+        {items && items.map((list)=>{
+          return(
+            <>
+            <div>
+              <span style={{textDecoration: list.checked ? 'line-through': 'none'}}>
+           {list.name}</span>
+           <input type ='checkbox' name='checkbox' checked={list.checked} onChange={()=>handleChangeCheck(list.name)}></input>
+            <span><button onClick = {()=>handleDelete(list.name)}>delete</button></span>
+            </div>
+
+            </>
+          )
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default TodoList;
+
+// https://miro.medium.com/v2/resize:fit:1200/1*mfEzThiYrj_hG2cfM-JAKA.gif
